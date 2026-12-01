@@ -11,11 +11,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       background: linear-gradient(135deg, #fff4d6 0%, #ffe0ec 100%);
       font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
       color: #4a3b52;
     }
     .card {
+      position: relative;
+      z-index: 1;
       text-align: center;
       background: #ffffffcc;
       padding: 48px 64px;
@@ -27,6 +30,20 @@
       line-height: 1;
       display: inline-block;
       animation: bob 2.4s ease-in-out infinite;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .smiley.gone { visibility: hidden; }
+    .zoom {
+      position: fixed;
+      z-index: 10;
+      margin: 0;
+      line-height: 1;
+      pointer-events: none;
+      transform-origin: center;
     }
     h1 {
       margin: 16px 0 0;
@@ -37,15 +54,190 @@
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-8px) rotate(-6deg); }
     }
+
+    /* ---------- Slime ---------- */
+    .slime {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      filter: url(#goo) drop-shadow(0 4px 6px rgba(40, 110, 20, 0.35));
+    }
+    .slime-band {
+      position: absolute;
+      top: -20px;
+      left: -5%;
+      width: 110%;
+      height: 56px;
+      background: #7ed321;
+      border-radius: 0 0 40% 40% / 0 0 100% 100%;
+    }
+    .blob {
+      position: absolute;
+      top: 10px;
+      background: #7ed321;
+      border-radius: 50%;
+    }
+    .drip {
+      position: absolute;
+      top: 20px;
+      width: var(--w);
+      margin-left: calc(var(--w) / -2);
+      height: var(--min);
+      background: #7ed321;
+      border-radius: 0 0 999px 999px;
+      animation: stretch var(--dur) cubic-bezier(.55, 0, .7, .4) var(--delay) infinite;
+    }
+    /* the fat bulb at the end of each drip */
+    .drip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--w) * -0.55);
+      width: calc(var(--w) * 1.5);
+      height: calc(var(--w) * 1.5);
+      transform: translateX(-50%);
+      background: #7ed321;
+      border-radius: 50%;
+    }
+    .drop {
+      position: absolute;
+      top: 0;
+      width: calc(var(--w) * 1.3);
+      height: calc(var(--w) * 1.6);
+      margin-left: calc(var(--w) * -0.65);
+      background: #7ed321;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0;
+      animation: fall var(--dur) cubic-bezier(.5, 0, 1, .5) var(--delay) infinite;
+    }
+    @keyframes stretch {
+      0%   { height: var(--min); }
+      70%  { height: var(--max); }
+      74%  { height: calc(var(--max) * 0.75); }
+      100% { height: var(--min); }
+    }
+    @keyframes fall {
+      0%, 69.9% { opacity: 0; transform: translateY(calc(20px + var(--max))); }
+      70%       { opacity: 1; transform: translateY(calc(20px + var(--max))); }
+      100%      { opacity: 1; transform: translateY(110vh); }
+    }
+    /* little highlight so it looks wet */
+    .shine {
+      position: fixed;
+      top: 6px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 15%, rgba(255,255,255,.1) 35%,
+        rgba(255,255,255,.4) 55%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.35) 90%, rgba(255,255,255,0) 100%);
+      border-radius: 8px;
+      filter: blur(2px);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .smiley { animation: none; }
+      .smiley, .drip, .drop { animation: none; }
+      .drip { height: var(--max); }
     }
   </style>
 </head>
 <body>
+  <!-- Gooey filter: blurs the slime shapes then sharpens the edges so they melt together -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+    </filter>
+  </svg>
+
+  <div class="slime" id="slime" aria-hidden="true">
+    <div class="slime-band"></div>
+  </div>
+  <div class="shine" aria-hidden="true"></div>
+
   <main class="card">
-    <div class="smiley" role="img" aria-label="smiley face">😊</div>
+    <button class="smiley" id="smiley" type="button" aria-label="smiley face — click me">😊</button>
     <h1>Hello World</h1>
   </main>
+
+  <script>
+    // Scatter lumps along the slime band and hang drips of different sizes and speeds.
+    const slime = document.getElementById('slime');
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    for (let x = 0; x <= 100; x += rand(4, 8)) {
+      const blob = document.createElement('div');
+      const size = rand(30, 60);
+      blob.className = 'blob';
+      blob.style.cssText = `left:calc(${x}% - ${size / 2}px);width:${size}px;height:${size}px`;
+      slime.appendChild(blob);
+    }
+
+    const count = Math.max(6, Math.round(window.innerWidth / 110));
+    for (let i = 0; i < count; i++) {
+      const left = (i + rand(0.2, 0.8)) / count * 100;
+      const vars = `left:${left}%;` +
+        `--w:${rand(12, 22).toFixed(0)}px;` +
+        `--min:${rand(10, 40).toFixed(0)}px;` +
+        `--max:${rand(90, 260).toFixed(0)}px;` +
+        `--dur:${rand(3.5, 7).toFixed(2)}s;` +
+        `--delay:${rand(-7, 0).toFixed(2)}s`;
+      const drip = document.createElement('div');
+      drip.className = 'drip';
+      drip.style.cssText = vars;
+      const drop = document.createElement('div');
+      drop.className = 'drop';
+      drop.style.cssText = vars;
+      slime.append(drip, drop);
+    }
+
+    // Click the smiley: it grows until it fills the screen, fades away,
+    // then pops back into its usual spot.
+    const smiley = document.getElementById('smiley');
+    let busy = false;
+    smiley.addEventListener('click', () => {
+      if (busy) return;
+      busy = true;
+      const box = smiley.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+
+      // Draw the emoji at full-screen size, centred on the screen, then start it
+      // shrunk down over the original so it never has to be stretched.
+      const big = Math.hypot(window.innerWidth, window.innerHeight) * 1.3;
+      const small = box.width / big;
+      const zoom = document.createElement('div');
+      zoom.className = 'zoom';
+      zoom.textContent = smiley.textContent;
+      zoom.style.cssText = `font-size:${big}px;width:${big}px;height:${big}px;text-align:center;` +
+        `left:${window.innerWidth / 2 - big / 2}px;top:${window.innerHeight / 2 - big / 2}px`;
+      document.body.appendChild(zoom);
+      smiley.classList.add('gone');
+
+      const dx = cx - window.innerWidth / 2;
+      const dy = cy - window.innerHeight / 2;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      zoom.animate([
+        { transform: `translate(${dx}px,${dy}px) scale(${small}) rotate(0deg)`, opacity: 1 },
+        { transform: 'translate(0,0) scale(1) rotate(-10deg)', opacity: 1, offset: 0.7 },
+        { transform: 'translate(0,0) scale(1.1) rotate(-10deg)', opacity: 0 }
+      ], { duration: reduce ? 400 : 1400, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' })
+        .finished.then(() => {
+          zoom.remove();
+          smiley.classList.remove('gone');
+          smiley.animate([
+            { transform: 'scale(0)', opacity: 0 },
+            { transform: 'scale(1.2)', opacity: 1, offset: 0.7 },
+            { transform: 'scale(1)', opacity: 1 }
+          ], { duration: reduce ? 1 : 450, easing: 'ease-out' })
+            .finished.then(() => { busy = false; });
+        });
+    });
+  </script>
 </body>
 </html>
