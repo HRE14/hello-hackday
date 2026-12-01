@@ -1,243 +1,243 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: linear-gradient(135deg, #fff4d6 0%, #ffe0ec 100%);
-      font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
-      color: #4a3b52;
-    }
-    .card {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      background: #ffffffcc;
-      padding: 48px 64px;
-      border-radius: 32px;
-      box-shadow: 0 12px 40px rgba(180, 120, 140, 0.25);
-    }
-    .smiley {
-      font-size: 96px;
-      line-height: 1;
-      display: inline-block;
-      animation: bob 2.4s ease-in-out infinite;
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .smiley.gone { visibility: hidden; }
-    .zoom {
-      position: fixed;
-      z-index: 10;
-      margin: 0;
-      line-height: 1;
-      pointer-events: none;
-      transform-origin: center;
-    }
-    h1 {
-      margin: 16px 0 0;
-      font-size: 48px;
-      letter-spacing: 0.5px;
-    }
-    @keyframes bob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(-6deg); }
-    }
-
-    /* ---------- Slime ---------- */
-    .slime {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      filter: url(#goo) drop-shadow(0 4px 6px rgba(40, 110, 20, 0.35));
-    }
-    .slime-band {
-      position: absolute;
-      top: -20px;
-      left: -5%;
-      width: 110%;
-      height: 56px;
-      background: #7ed321;
-      border-radius: 0 0 40% 40% / 0 0 100% 100%;
-    }
-    .blob {
-      position: absolute;
-      top: 10px;
-      background: #7ed321;
-      border-radius: 50%;
-    }
-    .drip {
-      position: absolute;
-      top: 20px;
-      width: var(--w);
-      margin-left: calc(var(--w) / -2);
-      height: var(--min);
-      background: #7ed321;
-      border-radius: 0 0 999px 999px;
-      animation: stretch var(--dur) cubic-bezier(.55, 0, .7, .4) var(--delay) infinite;
-    }
-    /* the fat bulb at the end of each drip */
-    .drip::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: calc(var(--w) * -0.55);
-      width: calc(var(--w) * 1.5);
-      height: calc(var(--w) * 1.5);
-      transform: translateX(-50%);
-      background: #7ed321;
-      border-radius: 50%;
-    }
-    .drop {
-      position: absolute;
-      top: 0;
-      width: calc(var(--w) * 1.3);
-      height: calc(var(--w) * 1.6);
-      margin-left: calc(var(--w) * -0.65);
-      background: #7ed321;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      opacity: 0;
-      animation: fall var(--dur) cubic-bezier(.5, 0, 1, .5) var(--delay) infinite;
-    }
-    @keyframes stretch {
-      0%   { height: var(--min); }
-      70%  { height: var(--max); }
-      74%  { height: calc(var(--max) * 0.75); }
-      100% { height: var(--min); }
-    }
-    @keyframes fall {
-      0%, 69.9% { opacity: 0; transform: translateY(calc(20px + var(--max))); }
-      70%       { opacity: 1; transform: translateY(calc(20px + var(--max))); }
-      100%      { opacity: 1; transform: translateY(110vh); }
-    }
-    /* little highlight so it looks wet */
-    .shine {
-      position: fixed;
-      top: 6px;
-      left: 0;
-      width: 100%;
-      height: 8px;
-      z-index: 3;
-      pointer-events: none;
-      background: linear-gradient(90deg,
-        rgba(255,255,255,0) 0%, rgba(255,255,255,.45) 15%, rgba(255,255,255,.1) 35%,
-        rgba(255,255,255,.4) 55%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.35) 90%, rgba(255,255,255,0) 100%);
-      border-radius: 8px;
-      filter: blur(2px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .smiley, .drip, .drop { animation: none; }
-      .drip { height: var(--max); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jessica Kendrew · Watercolour cards, prints &amp; originals</title>
+  <meta name="description" content="Hand-painted watercolour greeting cards, fine art prints and commissions by South East London illustrator Jessica Kendrew.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Gooey filter: blurs the slime shapes then sharpens the edges so they melt together -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="goo">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-      <feColorMatrix in="blur" mode="matrix"
-        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
-    </filter>
-  </svg>
+  <div class="announce">Free UK delivery on orders over £30 · Every card printed on textured watercolour stock</div>
 
-  <div class="slime" id="slime" aria-hidden="true">
-    <div class="slime-band"></div>
-  </div>
-  <div class="shine" aria-hidden="true"></div>
+  <header class="site-header">
+    <a href="#top" class="logo" aria-label="Jessica Kendrew home"><img src="images/logo.png" alt="Jessica Kendrew"></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#commissions">Commissions</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-label="Open basket">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Basket</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
 
-  <main class="card">
-    <button class="smiley" id="smiley" type="button" aria-label="smiley face — click me">😊</button>
-    <h1>Hello World</h1>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Watercolour illustration · South East London</p>
+        <h1>Little paintings of<br><em>the places we love.</em></h1>
+        <p class="lede">Greeting cards, fine art prints and original paintings, from the pubs and parades of East Dulwich to the beach huts of Southwold. Every one starts as a watercolour on my desk.</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-dark">Shop the collection</a>
+          <a href="#commissions" class="btn btn-ghost">Commission a painting</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="images/hero-barn-mural.jpg" alt="Hand-painted mural of a village high street inside a timber barn">
+        <figcaption>Barn mural, acrylic on timber</figcaption>
+      </figure>
+    </section>
+
+    <!-- CATEGORY TILES -->
+    <section class="cat-tiles" aria-label="Shop by category">
+      <a href="#shop" data-jump="card" class="cat-tile">
+        <img src="images/card-boot-house.jpg" alt="">
+        <span>Greeting cards <small>from £3.50</small></span>
+      </a>
+      <a href="#shop" data-jump="print" class="cat-tile">
+        <img src="images/print-peckham-ducks.jpg" alt="">
+        <span>Art prints <small>from £25</small></span>
+      </a>
+      <a href="#shop" data-jump="local" class="cat-tile">
+        <img src="images/print-lordship-lane.jpg" alt="">
+        <span>SE London collection <small>local favourites</small></span>
+      </a>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop" id="shop">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The shop</p>
+          <h2>Cards &amp; prints</h2>
+        </div>
+        <div class="shop-controls">
+          <div class="filters" role="tablist" id="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="card">Cards</button>
+            <button class="chip" data-filter="print">Prints</button>
+            <button class="chip" data-filter="local">SE London</button>
+            <button class="chip" data-filter="seasonal">Christmas</button>
+          </div>
+          <label class="sort">Sort
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="az">A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- VALUE STRIP -->
+    <section class="values">
+      <div><strong>Painted by hand</strong><span>Every design begins as an original watercolour</span></div>
+      <div><strong>Printed in the UK</strong><span>Giclée prints on 310gsm cotton rag</span></div>
+      <div><strong>Plastic-free cards</strong><span>Kraft envelopes, compostable sleeves</span></div>
+      <div><strong>Wholesale welcome</strong><span>Stockists can order through Faire</span></div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="portfolio" id="portfolio">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <h2>Beyond the shop</h2>
+        </div>
+        <p class="section-note">Murals, live event portraits, fabric, food and publishing. Get in touch about a project.</p>
+      </div>
+      <div class="masonry">
+        <figure><img src="images/work-live-art.jpg" alt="Live art portraits pinned on a wall"><figcaption>Live art</figcaption></figure>
+        <figure><img src="images/work-fashion.jpg" alt="Fashion illustration in Paris"><figcaption>Fashion &amp; lifestyle</figcaption></figure>
+        <figure><img src="images/work-food.jpg" alt="Watercolour of vegetable and prawn coca"><figcaption>Food &amp; drink</figcaption></figure>
+        <figure><img src="images/work-portrait.jpg" alt="Wedding portrait illustration"><figcaption>Portraits</figcaption></figure>
+        <figure><img src="images/print-kings-arms.jpg" alt="The Kings Arms pub in watercolour"><figcaption>Architecture</figcaption></figure>
+        <figure><img src="images/work-childrens.jpg" alt="Children's book illustration"><figcaption>Children's books</figcaption></figure>
+        <figure><img src="images/work-fabric.png" alt="Bunny fabric pattern"><figcaption>Fabric design</figcaption></figure>
+        <figure><img src="images/print-mighty-oaks.jpg" alt="Oak trees in watercolour"><figcaption>Nature</figcaption></figure>
+        <figure><img src="images/work-published.png" alt="Illustration for The Secret Life of Home"><figcaption>Published</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- COMMISSIONS -->
+    <section class="commissions" id="commissions">
+      <div class="comm-art">
+        <img src="images/print-poppy-cottage.jpg" alt="Watercolour of a cottage commission">
+      </div>
+      <div class="comm-text">
+        <p class="eyebrow">Commissions</p>
+        <h2>Your home, your local, your day.</h2>
+        <p>House portraits, wedding venues, pets and family portraits, all painted in watercolour from your photos. I also paint murals in acrylic, and you can book me for live portraiture at weddings and events.</p>
+        <ul class="comm-list">
+          <li><span>House &amp; building portraits</span><span>from £180</span></li>
+          <li><span>Pet portraits</span><span>from £120</span></li>
+          <li><span>Live event portraiture</span><span>enquire</span></li>
+          <li><span>Murals</span><span>enquire</span></li>
+        </ul>
+        <a class="btn btn-dark" href="mailto:hello@jessicakendrew.com?subject=Commission%20enquiry">Start a commission</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-text">
+        <p class="eyebrow">About</p>
+        <h2>Hello, I'm Jessica.</h2>
+        <p>I grew up in the Hampshire countryside, studied Fine Art at Chelsea College of Art &amp; Design, and spent ten years as an illustrators' agent in central London before picking up the brushes full time.</p>
+        <p>I now live in South East London with my family. I paint mostly in watercolour, and my cards, prints and originals are stocked by independent shops and galleries across the UK.</p>
+        <p class="clients"><span>Selected clients</span> British Airways · Deloitte Digital · The Dulwich Estate · UK Greetings · Highlife Magazine · Postcard Magazine · The Lordship &amp; The Kings Arms</p>
+      </div>
+      <div class="about-art">
+        <img src="images/print-southwold-pier.jpg" alt="Watercolour of Southwold Pier">
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <h2>New designs, first.</h2>
+      <p>One short letter a season: new cards, print launches and the odd studio sale.</p>
+      <form id="newsForm" class="news-form">
+        <label for="newsEmail" class="sr-only">Email address</label>
+        <input id="newsEmail" type="email" required placeholder="you@example.com">
+        <button class="btn btn-dark" type="submit">Sign up</button>
+      </form>
+      <p class="news-thanks" id="newsThanks" hidden>Thank you, you're on the list.</p>
+    </section>
   </main>
 
-  <script>
-    // Scatter lumps along the slime band and hang drips of different sizes and speeds.
-    const slime = document.getElementById('slime');
-    const rand = (a, b) => a + Math.random() * (b - a);
+  <footer class="site-footer">
+    <div>
+      <img src="images/logo.png" alt="Jessica Kendrew" class="foot-logo">
+      <p>Watercolour illustration from South East London.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#shop" data-jump="card">Greeting cards</a>
+      <a href="#shop" data-jump="print">Art prints</a>
+      <a href="https://jessicakendrewfineart.faire.com" target="_blank" rel="noopener">Wholesale on Faire</a>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <a href="#commissions">Commissions</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+    </div>
+    <div>
+      <h4>Say hello</h4>
+      <a href="mailto:hello@jessicakendrew.com">hello@jessicakendrew.com</a>
+      <a href="https://www.instagram.com/jkendrew/" target="_blank" rel="noopener">Instagram @jkendrew</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Jessica Kendrew. All artwork copyright the artist.</p>
+  </footer>
 
-    for (let x = 0; x <= 100; x += rand(4, 8)) {
-      const blob = document.createElement('div');
-      const size = rand(30, 60);
-      blob.className = 'blob';
-      blob.style.cssText = `left:calc(${x}% - ${size / 2}px);width:${size}px;height:${size}px`;
-      slime.appendChild(blob);
-    }
+  <!-- PRODUCT MODAL -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="icon-close" data-close aria-label="Close">×</button>
+      <div class="pm-img"><img id="pmImg" alt=""></div>
+      <div class="pm-body">
+        <p class="eyebrow" id="pmType"></p>
+        <h3 id="pmTitle"></h3>
+        <p class="pm-price" id="pmPrice"></p>
+        <p id="pmDesc"></p>
+        <div class="pm-options" id="pmOptions"></div>
+        <div class="pm-buy">
+          <div class="qty">
+            <button data-q="-1" aria-label="Decrease quantity">−</button>
+            <input id="pmQty" type="number" min="1" value="1" aria-label="Quantity">
+            <button data-q="1" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn btn-dark" id="pmAdd">Add to basket</button>
+        </div>
+        <ul class="pm-details" id="pmDetails"></ul>
+      </div>
+    </div>
+  </div>
 
-    const count = Math.max(6, Math.round(window.innerWidth / 110));
-    for (let i = 0; i < count; i++) {
-      const left = (i + rand(0.2, 0.8)) / count * 100;
-      const vars = `left:${left}%;` +
-        `--w:${rand(12, 22).toFixed(0)}px;` +
-        `--min:${rand(10, 40).toFixed(0)}px;` +
-        `--max:${rand(90, 260).toFixed(0)}px;` +
-        `--dur:${rand(3.5, 7).toFixed(2)}s;` +
-        `--delay:${rand(-7, 0).toFixed(2)}s`;
-      const drip = document.createElement('div');
-      drip.className = 'drip';
-      drip.style.cssText = vars;
-      const drop = document.createElement('div');
-      drop.className = 'drop';
-      drop.style.cssText = vars;
-      slime.append(drip, drop);
-    }
+  <!-- CART DRAWER -->
+  <div class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside class="drawer-panel" aria-label="Basket">
+      <div class="drawer-head">
+        <h3>Your basket</h3>
+        <button class="icon-close" data-close-cart aria-label="Close basket">×</button>
+      </div>
+      <div class="ship-bar"><p id="shipMsg"></p><div class="ship-track"><div id="shipFill"></div></div></div>
+      <ul class="cart-items" id="cartItems"></ul>
+      <div class="drawer-foot">
+        <div class="row"><span>Subtotal</span><strong id="cartSubtotal">£0.00</strong></div>
+        <div class="row muted"><span>Delivery</span><span id="cartShipping">–</span></div>
+        <div class="row total"><span>Total</span><strong id="cartTotal">£0.00</strong></div>
+        <button class="btn btn-dark btn-block" id="checkoutBtn">Checkout</button>
+        <p class="fine">Secure checkout. Cards dispatched within 2 working days.</p>
+      </div>
+    </aside>
+  </div>
 
-    // Click the smiley: it grows until it fills the screen, fades away,
-    // then pops back into its usual spot.
-    const smiley = document.getElementById('smiley');
-    let busy = false;
-    smiley.addEventListener('click', () => {
-      if (busy) return;
-      busy = true;
-      const box = smiley.getBoundingClientRect();
-      const cx = box.left + box.width / 2;
-      const cy = box.top + box.height / 2;
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      // Draw the emoji at full-screen size, centred on the screen, then start it
-      // shrunk down over the original so it never has to be stretched.
-      const big = Math.hypot(window.innerWidth, window.innerHeight) * 1.3;
-      const small = box.width / big;
-      const zoom = document.createElement('div');
-      zoom.className = 'zoom';
-      zoom.textContent = smiley.textContent;
-      zoom.style.cssText = `font-size:${big}px;width:${big}px;height:${big}px;text-align:center;` +
-        `left:${window.innerWidth / 2 - big / 2}px;top:${window.innerHeight / 2 - big / 2}px`;
-      document.body.appendChild(zoom);
-      smiley.classList.add('gone');
-
-      const dx = cx - window.innerWidth / 2;
-      const dy = cy - window.innerHeight / 2;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      zoom.animate([
-        { transform: `translate(${dx}px,${dy}px) scale(${small}) rotate(0deg)`, opacity: 1 },
-        { transform: 'translate(0,0) scale(1) rotate(-10deg)', opacity: 1, offset: 0.7 },
-        { transform: 'translate(0,0) scale(1.1) rotate(-10deg)', opacity: 0 }
-      ], { duration: reduce ? 400 : 1400, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' })
-        .finished.then(() => {
-          zoom.remove();
-          smiley.classList.remove('gone');
-          smiley.animate([
-            { transform: 'scale(0)', opacity: 0 },
-            { transform: 'scale(1.2)', opacity: 1, offset: 0.7 },
-            { transform: 'scale(1)', opacity: 1 }
-          ], { duration: reduce ? 1 : 450, easing: 'ease-out' })
-            .finished.then(() => { busy = false; });
-        });
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
